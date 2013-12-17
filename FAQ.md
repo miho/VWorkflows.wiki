@@ -20,13 +20,13 @@
     VNode n2 = flow.newNode();
 
     // create input and output connectors of type "default-type"
-    Connector inN1 = n1.addInput("default-type")
-    Connector outN1 = n1.addOutput("default-type")
-    Connector inN2 = n2.addInput("default-type")
-    Connector outN2 = n2.addOutput("default-type")
+    Connector inN1 = n1.addInput("default-type");
+    Connector outN1 = n1.addOutput("default-type");
+    Connector inN2 = n2.addInput("default-type");
+    Connector outN2 = n2.addOutput("default-type");
 
     // create a connections
-    flow.connect(outN1, inN2)
+    flow.connect(outN1, inN2);
 
 ## How to visualize flows with JavaFX?
 
@@ -58,3 +58,21 @@
 ## How can I load flows?
 
     VFlow flow = WorkflowIO.loadFromXML(Paths.get("flow-01.xml"));
+
+## How can I check whether connectors are compatible?
+
+    // we assume a flow already exists
+    VFlow flow = ...
+
+    // we assume that connector c1 and c2 exits
+    Connector c1 = ...
+    Connector c2 = ...
+
+    // check compatibility
+    ConnectionResult result = flow.tryConnect(c1,c2);
+
+    if (!result.getStatus().isCompatible()) {
+        // connection failed!
+        // use message string to create report status
+        String msg = result.getStatus().getMessage();
+    }
