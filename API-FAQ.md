@@ -51,3 +51,10 @@
     // create a subflow
     VFlow subFlow = flow.newSubFlow();
     
+## How can I save flows?
+
+    WorkflowIO.saveToXML(Paths.get("flow-01.xml"), flow1.getModel());
+
+## How can I load flows?
+
+    VFlow flow = WorkflowIO.loadFromXML(Paths.get("flow-01.xml"));
