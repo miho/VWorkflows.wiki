@@ -19,7 +19,7 @@
     VNode n1 = flow.newNode();
     VNode n2 = flow.newNode();
 
-    // create connectors of type "default-type"
+    // create input and output connectors of type "default-type"
     Connector inN1 = n1.addInput("default-type")
     Connector outN1 = n1.addOutput("default-type")
     Connector inN2 = n2.addInput("default-type")
