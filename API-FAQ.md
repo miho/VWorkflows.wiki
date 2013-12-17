@@ -11,3 +11,17 @@
 - ...
 
 ## How can I create a simple workflow?
+
+    // create a new flow object
+    VFlow flow = FlowFactory.newFlow();
+
+    // add two nodes to the flow
+    VNode n1 = flow.newNode();
+    VNode n2 = flow.newNode();
+
+    // create connectors of type "default-type"
+    n1.addInput("default-type")
+    n1.addOutput("default-type")
+    n2.addInput("default-type")
+    n2.addOutput("default-type")
+
