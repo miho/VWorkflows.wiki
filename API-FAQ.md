@@ -2,7 +2,7 @@
 
 **VWorkflows-Core** provides a flow/graph model with multiple edge types and an abstract skin model that does not depend on a specific ui technology. Skins are created by factories that can be nested. They define hierarchical relations which allows for easy subflow visualization.
 
-**VWorkflows-FX** is a JavaFX based UI for the core model. It supports
+**VWorkflows-FX** is a JavaFX based UI for the core model. It utilizes components from the [JFXtras](http://jfxtras.org/) project (Window control, ScalableContentPane). It supports
 
 - subflow visualization
 - arbitrary zoom levels
