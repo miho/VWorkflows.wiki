@@ -25,7 +25,7 @@
     Connector inN2 = n2.addInput("default-type")
     Connector outN2 = n2.addOutput("default-type")
 
-    // create connections
+    // create a connections
     flow.connect(outN1, inN2)
 
 ## How to visualize flows with JavaFX?
