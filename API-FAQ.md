@@ -8,3 +8,6 @@
 - arbitrary zoom levels
 - multiple visualizations of the same flow (visualizations are synced and fully editable)
 - zoom dependent visualization (level of detail)
+- ...
+
+## How can I create a simple workflow?
