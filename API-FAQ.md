@@ -12,7 +12,7 @@
 
 ## How can I create a simple workflow?
 
-    // create a new flow object
+    // create a flow object
     VFlow flow = FlowFactory.newFlow();
 
     // add two nodes to the flow
@@ -30,7 +30,7 @@
 
 ## How to visualize flows with JavaFX?
 
-    // we assume flow exists
+    // we assume a flow already exists
     VFlow flow = ...
     // make the flow visible
     flow.setVisible(true);
@@ -42,3 +42,12 @@
     // creating a skin factory and attach it to the flow
     FXSkinFactory skinFactory = new FXSkinFactory(rootPane);
     flow.setSkinFactories(skinFactory);
+
+## How to create subflows?
+
+    // create a flow object
+    VFlow flow = FlowFactory.newFlow();
+    
+    // create a subflow
+    VFlow subFlow = flow.newSubFlow();
+    
