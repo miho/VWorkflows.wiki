@@ -28,3 +28,17 @@
     // create connections
     flow.connect(outN1, inN2)
 
+## How to visualize flows with JavaFX?
+
+    // we assume flow exists
+    VFlow flow = ...
+    // make the flow visible
+    flow.setVisible(true);
+
+    // create a zoomable canvas
+    VCanvas canvas = new VCanvas();
+    Pane root = canvas.getContentPane();
+
+    // creating a skin factory and attach it to the flow
+    FXSkinFactory skinFactory = new FXSkinFactory(rootPane);
+    flow.setSkinFactories(skinFactory);
