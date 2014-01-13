@@ -1,10 +1,10 @@
-Description of how VWorkflows works internally.
+VWorkflows is a library for visualizing and representing workflows.
 
-The graphical representation of the workflow is controlled by its skin. VWorkflows can have skins assigned to them. VNodes can have their own skins.
+## Controller
+* VFlow
 
-Model
+## Model
 * FlowModel
 
-View
-
-Controller
+## View
+The graphical representation of the workflow is controlled by its skin. Nodes ands connections can be skinned.
