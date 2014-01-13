@@ -3,6 +3,8 @@ VWorkflows is a library for visualizing and representing workflows.
 ## Controller
 * VFlow
 
+Paths are in the format <node id>:<connector id>
+
 ## Model
 * FlowModel
 
