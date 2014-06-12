@@ -85,7 +85,20 @@ It is not advised to access the UI directly. Sometimes, however, it is necessary
 
 ### Example (collect all windows of a VNode):
 
-    List<Window> windows = flow.getNodeSkinsById(n1.getId()).stream().
+    VNode n = ...
+
+    List<Window> windows = flow.getNodeSkinsById(n.getId()).stream().
                 filter(s -> s instanceof FXFlowNodeSkin).
                 map(s -> ((FXFlowNodeSkin) s).getNode()).
                 collect(Collectors.toList());
+
+## How can I add or remove icons from the node window?
+
+### Example (remove all left icons from a node window):
+
+    VNode n = ...
+
+    flow.getNodeSkinsById(n.getId()).stream().
+                filter(s -> s instanceof FXFlowNodeSkin).
+                map(s -> ((FXFlowNodeSkin) s).getNode()).
+                forEach(w->w.getLeftIcons().clear());
