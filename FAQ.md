@@ -102,3 +102,19 @@ It is not advised to access the UI directly. Sometimes, however, it is necessary
                 filter(s -> s instanceof FXFlowNodeSkin).
                 map(s -> ((FXFlowNodeSkin) s).getNode()).
                 forEach(w->w.getLeftIcons().clear());
+
+## How can I override the JavaFX node generation?
+
+This can be accomplished by creating a custom SkinFactory:
+
+### Example (adding a rotation icon to each window):
+
+    VFlow flow = ...
+
+    flow.setSkinFactories(new FXSkinFactory(root) {
+        @Override
+        public VNodeSkin createSkin(VNode n, VFlow flow) {
+            FXFlowNodeSkin skin = new FXFlowNodeSkin(this, getFxParent(), n, flow);
+            skin.getNode().getLeftIcons().add(new RotateIcon(skin.getNode()));
+        }
+    });
