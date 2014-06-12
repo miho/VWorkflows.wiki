@@ -76,3 +76,14 @@
         // use message string to create report status
         String msg = result.getStatus().getMessage();
     }
+
+## How can I access the skin of VNodes?
+
+It is not advised to access the UI directly. Sometimes, however, it is necessary to add UI framework specific functionality that is not part of the model.
+
+### Example (collect all windows of a VNode):
+
+    List<Window> windows = flow.getNodeSkinsById(n1.getId()).stream().
+                filter(s -> s instanceof FXFlowNodeSkin).
+                map(s -> ((FXFlowNodeSkin) s).getNode()).
+                collect(Collectors.toList());
