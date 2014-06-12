@@ -81,6 +81,8 @@
 
 It is not advised to access the UI directly. Sometimes, however, it is necessary to add UI framework specific functionality that is not part of the model.
 
+> **NOTE:** each VNode can be visualized by multiple views.
+
 ### Example (collect all windows of a VNode):
 
     List<Window> windows = flow.getNodeSkinsById(n1.getId()).stream().
