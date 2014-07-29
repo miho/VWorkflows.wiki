@@ -92,6 +92,22 @@ It is not advised to access the UI directly. Sometimes, however, it is necessary
                 map(s -> ((FXFlowNodeSkin) s).getNode()).
                 collect(Collectors.toList());
 
+## How can I access the skin of a Connector?
+
+It is not advised to access the UI directly. Sometimes, however, it is necessary to add UI framework specific functionality that is not part of the model.
+
+> **NOTE:** each Connector can be visualized by multiple views.
+
+### Example (collect all nodes of a Connector):
+
+    Connector c = ...
+    VNode n = c.getNode()
+
+    List<Node> connectorNodes = flow.getNodeSkinsById(n.getId()).stream().
+                filter(s -> s instanceof FXFlowNodeSkin).
+                map(s -> ((FXFlowNodeSkin) s).getgetConnectorNodeByReference(c)).
+                collect(Collectors.toList());
+
 ## How can I add or remove icons from the node window?
 
 ### Example (remove all left icons from a node window):
