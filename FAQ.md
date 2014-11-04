@@ -148,8 +148,9 @@ VWorkflows uses a left-to-right layout for connectors/connections. Sometimes thi
 
 ### Example (auto-layout)
 ```java
-    Connector c = ...
-    c.getVisualizationRequest().set(VisualizationRequest.KEY_CONNECTOR_AUTO_LAYOUT, true);
+Connector c = ...
+c.getVisualizationRequest().set(
+  VisualizationRequest.KEY_CONNECTOR_AUTO_LAYOUT, true);
 ```
 
 ## How can I specify custom connector sizes?
@@ -159,6 +160,7 @@ VWorkflows automatically computes the connector size depending on the window siz
 ### Example (maximum connector size)
 
 ```java
-    VNode n = ...
-    n.getVisualizationRequest().set(VisualizationRequest.KEY_MAX_CONNECTOR_SIZE, 10.0);
+VNode n = ...
+n.getVisualizationRequest().set(
+  VisualizationRequest.KEY_MAX_CONNECTOR_SIZE, 10.0);
 ```
