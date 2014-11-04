@@ -179,5 +179,6 @@ To prevent VNodes/windows from being dragged around `VisualizationRequest.KEY_DI
 
 ```java
 VNode n = ...
-n.getVisualizationRequest().set(VisualizationRequest.KEY_DISABLE_EDITING, true);
+n.getVisualizationRequest().set(
+    VisualizationRequest.KEY_DISABLE_EDITING, true);
 ```
