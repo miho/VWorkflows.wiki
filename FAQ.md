@@ -12,6 +12,7 @@
 
 ## How can I create a simple workflow?
 
+```java
     // create a flow object
     VFlow flow = FlowFactory.newFlow();
 
@@ -27,9 +28,11 @@
 
     // create a connections
     flow.connect(outN1, inN2);
+```
 
 ## How to visualize flows with JavaFX?
 
+```java
     // we assume a flow already exists
     VFlow flow = ...
     // make the flow visible
@@ -42,25 +45,29 @@
     // creating a skin factory and attach it to the flow
     FXSkinFactory skinFactory = new FXSkinFactory(rootPane);
     flow.setSkinFactories(skinFactory);
+```
 
 ## How to create subflows?
 
+```java
     // create a flow object
     VFlow flow = FlowFactory.newFlow();
     
     // create a subflow
     VFlow subFlow = flow.newSubFlow();
-    
+```
+
 ## How can I save flows?
 
+```java
     WorkflowIO.saveToXML(Paths.get("flow-01.xml"), flow1.getModel());
-
+```
 ## How can I load flows?
-
+```java
     VFlow flow = WorkflowIO.loadFromXML(Paths.get("flow-01.xml"));
-
+```
 ## How can I check whether connectors are compatible?
-
+```java
     // we assume a flow already exists
     VFlow flow = ...
 
@@ -76,7 +83,7 @@
         // use message string to create report status
         String msg = result.getStatus().getMessage();
     }
-
+```
 ## How can I access the skin of VNodes?
 
 It is not advised to access the UI directly. Sometimes, however, it is necessary to add UI framework specific functionality that is not part of the model.
@@ -84,14 +91,14 @@ It is not advised to access the UI directly. Sometimes, however, it is necessary
 > **NOTE:** each VNode can be visualized by multiple views.
 
 ### Example (collect all windows of a VNode):
-
+```java
     VNode n = ...
 
     List<Window> windows = flow.getNodeSkinsById(n.getId()).stream().
                 filter(s -> s instanceof FXFlowNodeSkin).
                 map(s -> ((FXFlowNodeSkin) s).getNode()).
                 collect(Collectors.toList());
-
+```
 ## How can I access the skin of a Connector?
 
 It is not advised to access the UI directly. Sometimes, however, it is necessary to add UI framework specific functionality that is not part of the model.
@@ -99,7 +106,7 @@ It is not advised to access the UI directly. Sometimes, however, it is necessary
 > **NOTE:** each Connector can be visualized by multiple views.
 
 ### Example (collect all nodes of a Connector):
-
+```java
     Connector c = ...
     VNode n = c.getNode()
 
@@ -107,24 +114,24 @@ It is not advised to access the UI directly. Sometimes, however, it is necessary
                 filter(s -> s instanceof FXFlowNodeSkin).
                 map(s -> ((FXFlowNodeSkin) s).getgetConnectorNodeByReference(c)).
                 collect(Collectors.toList());
-
+```
 ## How can I add or remove icons from the node window?
 
 ### Example (remove all left icons from a node window):
-
+```java
     VNode n = ...
 
     flow.getNodeSkinsById(n.getId()).stream().
                 filter(s -> s instanceof FXFlowNodeSkin).
                 map(s -> ((FXFlowNodeSkin) s).getNode()).
                 forEach(w->w.getLeftIcons().clear());
-
+```
 ## How can I override the JavaFX node generation?
 
 This can be accomplished by creating a custom SkinFactory:
 
 ### Example (adding a rotation icon to each window):
-
+```java
     VFlow flow = ...
 
     flow.setSkinFactories(new FXSkinFactory(root) {
@@ -134,3 +141,14 @@ This can be accomplished by creating a custom SkinFactory:
             skin.getNode().getLeftIcons().add(new RotateIcon(skin.getNode()));
         }
     });
+```
+## How can I specify the connector layout?
+
+VWorkflows uses a left-to-right layout for connectors/connections. Sometimes this is not flexible enougth. Therefore, it is possible to change the default behavior. The `auto-layout` positions input connectors either at the top or the left window border depending on incoming/outgoing connections.
+
+### Example (changing connector behavior from `left-to-right` to `auto-layout`)
+
+```java
+    Connector c = ...
+    c.getVisualizationRequest().set(VisualizationRequest.KEY_CONNECTOR_AUTO_LAYOUT, true);
+```
