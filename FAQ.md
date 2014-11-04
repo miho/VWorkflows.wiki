@@ -146,8 +146,7 @@ This can be accomplished by creating a custom SkinFactory:
 
 VWorkflows uses a left-to-right layout for connectors/connections. Sometimes this is not flexible enougth. Therefore, it is possible to change the default behavior. The `auto-layout` positions input connectors either at the top or the left window border depending on incoming/outgoing connections.
 
-### Example (changing connector behavior from `left-to-right` to `auto-layout`)
-
+### Example (changing connector behavior from left-to-right to auto-layout)
 ```java
     Connector c = ...
     c.getVisualizationRequest().set(VisualizationRequest.KEY_CONNECTOR_AUTO_LAYOUT, true);
