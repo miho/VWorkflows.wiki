@@ -148,7 +148,7 @@ flow.setSkinFactories(new FXSkinFactory(root) {
 ```
 ## How can I specify the connector layout?
 
-VWorkflows uses a left-to-right layout for connectors/connections. Sometimes this is not flexible enougth. Therefore, it is possible to change the default behavior. The `auto-layout` positions input connectors either at the top or the left window border depending on incoming/outgoing connections.
+VWorkflows uses a left-to-right layout for connectors/connections. Sometimes this is not flexible enougth. Therefore, it is possible to change the default behavior. The `auto-layout` positions input connectors either at the top or the left VNode/window border depending on incoming/outgoing connections.
 
 ### Example (auto-layout)
 ```java
@@ -159,7 +159,7 @@ c.getVisualizationRequest().set(
 
 ## How can I specify custom connector sizes?
 
-VWorkflows automatically computes the connector size depending on the window size and the number of connectors. Sometimes, the connector sizes are not optimal. `VisualizationRequests` support maximum and minimum connector sizes.
+VWorkflows automatically computes the connector size depending on the VNode/window size and the number of connectors. Sometimes, the connector sizes are not optimal. `VisualizationRequests` support maximum and minimum connector sizes.
 
 ### Example (maximum connector size)
 
@@ -167,4 +167,17 @@ VWorkflows automatically computes the connector size depending on the window siz
 VNode n = ...
 n.getVisualizationRequest().set(
   VisualizationRequest.KEY_MAX_CONNECTOR_SIZE, 10.0);
+```
+
+## How can I disabling edit capabilities?
+
+To prevent VNodes/windows from being dragged around `VisualizationRequest.KEY_DISABLE_EDITING` can be used to disable editing capabilities.
+
+** NOTE:** VNodes/windows still receive mouse events. They just don't move and cannot be resized.
+
+### Example (disabling edit capabilities)
+
+```java
+VNode n = ...
+n.getVisualizationRequest().set(VisualizationRequest.KEY_DISABLE_EDITING, true);
 ```
