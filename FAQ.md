@@ -113,7 +113,8 @@ VNode n = c.getNode()
 List<Node> connectorNodes = 
        flow.getNodeSkinsById(n.getId()).stream().
        filter(s -> s instanceof FXFlowNodeSkin).
-       map(s -> ((FXFlowNodeSkin) s).getgetConnectorNodeByReference(c)).
+       map(s -> ((FXFlowNodeSkin) s).
+       getConnectorNodeByReference(c)).
        collect(Collectors.toList());
 ```
 ## How can I add or remove icons from the node window?
