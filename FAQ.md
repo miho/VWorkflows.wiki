@@ -137,8 +137,10 @@ This can be accomplished by creating a custom SkinFactory:
     flow.setSkinFactories(new FXSkinFactory(root) {
         @Override
         public VNodeSkin createSkin(VNode n, VFlow flow) {
-            FXFlowNodeSkin skin = new FXFlowNodeSkin(this, getFxParent(), n, flow);
-            skin.getNode().getLeftIcons().add(new RotateIcon(skin.getNode()));
+            FXFlowNodeSkin skin = new FXFlowNodeSkin(
+              this, getFxParent(), n, flow);
+            skin.getNode().getLeftIcons().add(
+              new RotateIcon(skin.getNode()));
         }
     });
 ```
