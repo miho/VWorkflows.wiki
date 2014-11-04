@@ -13,76 +13,76 @@
 ## How can I create a simple workflow?
 
 ```java
-    // create a flow object
-    VFlow flow = FlowFactory.newFlow();
+// create a flow object
+VFlow flow = FlowFactory.newFlow();
 
-    // add two nodes to the flow
-    VNode n1 = flow.newNode();
-    VNode n2 = flow.newNode();
+// add two nodes to the flow
+VNode n1 = flow.newNode();
+VNode n2 = flow.newNode();
 
-    // create input and output connectors of type "default-type"
-    Connector inN1 = n1.addInput("default-type");
-    Connector outN1 = n1.addOutput("default-type");
-    Connector inN2 = n2.addInput("default-type");
-    Connector outN2 = n2.addOutput("default-type");
+// create input and output connectors of type "default-type"
+Connector inN1 = n1.addInput("default-type");
+Connector outN1 = n1.addOutput("default-type");
+Connector inN2 = n2.addInput("default-type");
+Connector outN2 = n2.addOutput("default-type");
 
-    // create a connections
-    flow.connect(outN1, inN2);
+// create a connections
+flow.connect(outN1, inN2);
 ```
 
 ## How to visualize flows with JavaFX?
 
 ```java
-    // we assume a flow already exists
-    VFlow flow = ...
-    // make the flow visible
-    flow.setVisible(true);
+// we assume a flow already exists
+VFlow flow = ...
+// make the flow visible
+flow.setVisible(true);
 
-    // create a zoomable canvas
-    VCanvas canvas = new VCanvas();
-    Pane root = canvas.getContentPane();
+// create a zoomable canvas
+VCanvas canvas = new VCanvas();
+Pane root = canvas.getContentPane();
 
-    // creating a skin factory and attach it to the flow
-    FXSkinFactory skinFactory = new FXSkinFactory(rootPane);
-    flow.setSkinFactories(skinFactory);
+// creating a skin factory and attach it to the flow
+FXSkinFactory skinFactory = new FXSkinFactory(rootPane);
+flow.setSkinFactories(skinFactory);
 ```
 
 ## How to create subflows?
 
 ```java
-    // create a flow object
-    VFlow flow = FlowFactory.newFlow();
+// create a flow object
+VFlow flow = FlowFactory.newFlow();
     
-    // create a subflow
-    VFlow subFlow = flow.newSubFlow();
+// create a subflow
+VFlow subFlow = flow.newSubFlow();
 ```
 
 ## How can I save flows?
 
 ```java
-    WorkflowIO.saveToXML(Paths.get("flow-01.xml"), flow1.getModel());
+WorkflowIO.saveToXML(Paths.get("flow-01.xml"), flow1.getModel());
 ```
 ## How can I load flows?
 ```java
-    VFlow flow = WorkflowIO.loadFromXML(Paths.get("flow-01.xml"));
+VFlow flow = WorkflowIO.loadFromXML(Paths.get("flow-01.xml"));
 ```
 ## How can I check whether connectors are compatible?
 ```java
-    // we assume a flow already exists
-    VFlow flow = ...
+// we assume a flow already exists
+VFlow flow = ...
 
-    // we assume that connector c1 and c2 exit
-    Connector c1 = ...
-    Connector c2 = ...
+// we assume that connector c1 and c2 exit
+Connector c1 = ...
+Connector c2 = ...
 
-    // check compatibility
-    ConnectionResult result = flow.tryConnect(c1,c2);
+// check compatibility
+ConnectionResult result = flow.tryConnect(c1,c2);
 
-    if (!result.getStatus().isCompatible()) {
-        // connection failed!
-        // use message string to create report status
-        String msg = result.getStatus().getMessage();
-    }
+if (!result.getStatus().isCompatible()) {
+    // connection failed!
+    // use message string to create report status
+    String msg = result.getStatus().getMessage();
+}
 ```
 ## How can I access the skin of VNodes?
 
@@ -92,12 +92,12 @@ It is not advised to access the UI directly. Sometimes, however, it is necessary
 
 ### Example (collect all windows of a VNode):
 ```java
-    VNode n = ...
+VNode n = ...
 
-    List<Window> windows = flow.getNodeSkinsById(n.getId()).stream().
-                filter(s -> s instanceof FXFlowNodeSkin).
-                map(s -> ((FXFlowNodeSkin) s).getNode()).
-                collect(Collectors.toList());
+List<Window> windows = flow.getNodeSkinsById(n.getId()).stream().
+            filter(s -> s instanceof FXFlowNodeSkin).
+            map(s -> ((FXFlowNodeSkin) s).getNode()).
+            collect(Collectors.toList());
 ```
 ## How can I access the skin of a Connector?
 
@@ -107,24 +107,24 @@ It is not advised to access the UI directly. Sometimes, however, it is necessary
 
 ### Example (collect all nodes of a Connector):
 ```java
-    Connector c = ...
-    VNode n = c.getNode()
+Connector c = ...
+VNode n = c.getNode()
 
-    List<Node> connectorNodes = flow.getNodeSkinsById(n.getId()).stream().
-                filter(s -> s instanceof FXFlowNodeSkin).
-                map(s -> ((FXFlowNodeSkin) s).getgetConnectorNodeByReference(c)).
-                collect(Collectors.toList());
+List<Node> connectorNodes = flow.getNodeSkinsById(n.getId()).stream().
+            filter(s -> s instanceof FXFlowNodeSkin).
+            map(s -> ((FXFlowNodeSkin) s).getgetConnectorNodeByReference(c)).
+            collect(Collectors.toList());
 ```
 ## How can I add or remove icons from the node window?
 
 ### Example (remove all left icons from a node window):
 ```java
-    VNode n = ...
+VNode n = ...
 
-    flow.getNodeSkinsById(n.getId()).stream().
-                filter(s -> s instanceof FXFlowNodeSkin).
-                map(s -> ((FXFlowNodeSkin) s).getNode()).
-                forEach(w->w.getLeftIcons().clear());
+flow.getNodeSkinsById(n.getId()).stream().
+            filter(s -> s instanceof FXFlowNodeSkin).
+            map(s -> ((FXFlowNodeSkin) s).getNode()).
+            forEach(w->w.getLeftIcons().clear());
 ```
 ## How can I override the JavaFX node generation?
 
@@ -132,17 +132,17 @@ This can be accomplished by creating a custom SkinFactory:
 
 ### Example (adding a rotation icon to each window):
 ```java
-    VFlow flow = ...
+VFlow flow = ...
 
-    flow.setSkinFactories(new FXSkinFactory(root) {
-        @Override
-        public VNodeSkin createSkin(VNode n, VFlow flow) {
-            FXFlowNodeSkin skin = new FXFlowNodeSkin(
-              this, getFxParent(), n, flow);
-            skin.getNode().getLeftIcons().add(
-              new RotateIcon(skin.getNode()));
-        }
-    });
+flow.setSkinFactories(new FXSkinFactory(root) {
+    @Override
+    public VNodeSkin createSkin(VNode n, VFlow flow) {
+        FXFlowNodeSkin skin = new FXFlowNodeSkin(
+          this, getFxParent(), n, flow);
+          skin.getNode().getLeftIcons().add(
+            new RotateIcon(skin.getNode()));
+    }
+});
 ```
 ## How can I specify the connector layout?
 
