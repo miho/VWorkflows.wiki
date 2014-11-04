@@ -110,10 +110,11 @@ It is not advised to access the UI directly. Sometimes, however, it is necessary
 Connector c = ...
 VNode n = c.getNode()
 
-List<Node> connectorNodes = flow.getNodeSkinsById(n.getId()).stream().
-            filter(s -> s instanceof FXFlowNodeSkin).
-            map(s -> ((FXFlowNodeSkin) s).getgetConnectorNodeByReference(c)).
-            collect(Collectors.toList());
+List<Node> connectorNodes = 
+       flow.getNodeSkinsById(n.getId()).stream().
+       filter(s -> s instanceof FXFlowNodeSkin).
+       map(s -> ((FXFlowNodeSkin) s).getgetConnectorNodeByReference(c)).
+       collect(Collectors.toList());
 ```
 ## How can I add or remove icons from the node window?
 
@@ -122,9 +123,9 @@ List<Node> connectorNodes = flow.getNodeSkinsById(n.getId()).stream().
 VNode n = ...
 
 flow.getNodeSkinsById(n.getId()).stream().
-            filter(s -> s instanceof FXFlowNodeSkin).
-            map(s -> ((FXFlowNodeSkin) s).getNode()).
-            forEach(w->w.getLeftIcons().clear());
+       filter(s -> s instanceof FXFlowNodeSkin).
+       map(s -> ((FXFlowNodeSkin) s).getNode()).
+       forEach(w->w.getLeftIcons().clear());
 ```
 ## How can I override the JavaFX node generation?
 
