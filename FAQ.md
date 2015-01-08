@@ -169,7 +169,7 @@ n.getVisualizationRequest().set(
   VisualizationRequest.KEY_MAX_CONNECTOR_SIZE, 10.0);
 ```
 
-## How can I disabling edit capabilities?
+## How can I disable edit capabilities?
 
 To prevent VNodes/windows from being dragged around `VisualizationRequest.KEY_DISABLE_EDITING` can be used to disable editing capabilities.
 
