@@ -84,6 +84,22 @@ if (!result.getStatus().isCompatible()) {
     String msg = result.getStatus().getMessage();
 }
 ```
+
+## How Can I get all receivers of a node?
+
+To get a collection of all receivers of a node (nodes that are connected with an output of the node) it is necessary to request this information from the connections object of the parent flow.
+
+### Example (receivers of a node)
+
+```java
+List<VNode> receivers
+    = sender.getOutputs().stream().
+      flatMap(o -> flow.getConnections(o.getType()).
+      getAllWith(o).stream()).
+      map(conn -> conn.getReceiver().getNode()).
+      collect(Collectors.toList());
+```
+
 ## How can I access the skin of VNodes?
 
 It is not advised to access the UI directly. Sometimes, however, it is necessary to add UI framework specific functionality that is not part of the model.
