@@ -159,6 +159,7 @@ flow.setSkinFactories(new FXSkinFactory(root) {
           this, getFxParent(), n, flow);
           skin.getNode().getLeftIcons().add(
             new RotateIcon(skin.getNode()));
+        return skin;
     }
 });
 ```
