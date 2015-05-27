@@ -190,7 +190,7 @@ n.getVisualizationRequest().set(
 
 To prevent VNodes/windows from being dragged around `VisualizationRequest.KEY_DISABLE_EDITING` can be used to disable editing capabilities.
 
-** NOTE:** VNodes/windows still receive mouse events. They just don't move and cannot be resized.
+**NOTE:** VNodes/windows still receive mouse events. They just don't move and cannot be resized.
 
 ### Example (disabling edit capabilities)
 
