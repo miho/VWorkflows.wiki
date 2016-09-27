@@ -59,10 +59,15 @@ VFlow subFlow = flow.newSubFlow();
 
 ## How can I save flows?
 
+**NOTE:** Serialization contains bugs that need fixing! **Looking for volunteers!**
+
 ```java
 WorkflowIO.saveToXML(Paths.get("flow-01.xml"), flow1.getModel());
 ```
 ## How can I load flows?
+
+**NOTE:** Serialization contains bugs that need fixing! **Looking for volunteers!**
+
 ```java
 VFlow flow = WorkflowIO.loadFromXML(Paths.get("flow-01.xml"));
 ```
