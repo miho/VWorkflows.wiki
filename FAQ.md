@@ -40,10 +40,10 @@ flow.setVisible(true);
 
 // create a zoomable canvas
 VCanvas canvas = new VCanvas();
-Pane root = canvas.getContentPane();
+Pane root = canvas.getContent();
 
 // creating a skin factory and attach it to the flow
-FXSkinFactory skinFactory = new FXSkinFactory(rootPane);
+FXSkinFactory skinFactory = new FXSkinFactory(root);
 flow.setSkinFactories(skinFactory);
 ```
 
